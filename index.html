@@ -661,8 +661,8 @@
             </div>
             <div class="draw-size">
                 <input type="color" id="colorPicker" value="#2F5D46" aria-label="لون القلم">
-                <input type="range" id="penSize" min="1" max="20" value="3" oninput="updateSizeLabel()" aria-label="حجم القلم">
-                <span class="muted-text" id="sizeLabel">3</span>
+                <input type="range" id="penSize" min="2" max="30" value="6" oninput="updateSizeLabel()" aria-label="حجم القلم">
+                <span class="muted-text" id="sizeLabel">6</span>
             </div>
             <canvas id="sketchpad"></canvas>
         </div>
@@ -1180,7 +1180,7 @@
     function strokeDot(pt) {
         ctx.globalCompositeOperation = mode === 'eraser' ? 'destination-out' : 'source-over';
         ctx.fillStyle = penColor();
-        const r = (mode === 'eraser' ? penWidth() * 2.2 : penWidth()) / 2;
+        const r = (mode === 'eraser' ? Math.max(14, penWidth() * 3.5) : penWidth()) / 2;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, Math.max(r, 0.5), 0, Math.PI * 2);
         ctx.fill();
@@ -1190,7 +1190,7 @@
         if (!prevPt) { prevPt = pt; prevMid = pt; strokeDot(pt); return; }
         ctx.globalCompositeOperation = mode === 'eraser' ? 'destination-out' : 'source-over';
         ctx.strokeStyle = penColor();
-        const base = mode === 'eraser' ? penWidth() * 2.2 : penWidth();
+        const base = mode === 'eraser' ? Math.max(14, penWidth() * 3.5) : penWidth();
         ctx.lineWidth = Math.max(0.8, base * (0.55 + pt.p * 0.9));
         const mid = { x: (prevPt.x + pt.x) / 2, y: (prevPt.y + pt.y) / 2 };
         ctx.beginPath();
