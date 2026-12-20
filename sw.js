@@ -1,11 +1,14 @@
 /* Timery service worker - offline shell */
-const CACHE_NAME = 'timery-cache-v5';
+const CACHE_NAME = 'timery-cache-v6';
 const ASSETS = [
     './',
     './index.html',
     './manifest.json',
     './icon-192.png',
-    './icon-512.png'
+    './icon-512.png',
+    './maskable-512.png',
+    './apple-touch-icon.png',
+    './favicon.ico'
 ];
 
 self.addEventListener('install', (e) => {

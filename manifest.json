@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F3EA",
-  "theme_color": "#2F5D46",
+  "background_color": "#F1F3F5",
+  "theme_color": "#12876A",
   "icons": [
     {
       "src": "icon-192.png",
@@ -24,10 +24,16 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
