@@ -10,47 +10,60 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2F5D46">
+    <meta name="theme-color" content="#12876A">
     
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     
     <style>
         /* ==================== الهوية ==================== */
         :root {
-            --bg: #F7F3EA;
+            --bg: #F1F3F5;
             --surface: #FFFFFF;
-            --surface-2: #FBF8F0;
-            --text: #2B2B28;
-            --muted: #6E6A61;
-            --primary: #2F5D46;
-            --primary-soft: #E6EEE7;
-            --btn-bg: #2F5D46;
-            --btn-bg-hover: #264D3A;
+            --surface-2: #F5F7F9;
+            --text: #12141A;
+            --muted: #7C828C;
+            --primary: #12876A;
+            --primary-soft: rgba(18, 135, 106, 0.10);
+            --btn-bg: #12876A;
+            --btn-bg-hover: #0C6B54;
             --btn-fg: #FFFFFF;
-            --border: #E7E1D5;
-            --danger: #A6493A;
-            --danger-soft: #F7E9E5;
-            --shadow: 0 1px 2px rgba(43, 43, 40, 0.06);
-            --radius: 16px;
-            --note-bg: #FBF0D6;
+            --border: #E3E6EA;
+            --danger: #B0453A;
+            --danger-soft: #F8EAE7;
+            --shadow: 0 1px 2px rgba(18, 20, 26, 0.04);
+            --radius: 20px;
+            --note-bg: #FFF8E1;
+            --hero: #12141A;
+            --hero-text: #F4F6F5;
+            --hero-muted: #9AA3AE;
+            --hero-accent: #2FB98A;
+            --hero-line: rgba(255, 255, 255, 0.12);
+            --chip-bg: #FFFFFF;
         }
 
         body.dark-mode {
-            --bg: #23262B;
-            --surface: #2B2F35;
-            --surface-2: #32373E;
-            --text: #ECEAE3;
-            --muted: #A8A69E;
-            --primary: #86C4A1;
-            --primary-soft: #303A34;
-            --btn-bg: #3E7A5C;
-            --btn-bg-hover: #478A68;
-            --btn-fg: #F3F8F4;
-            --border: #3A3F46;
-            --danger: #DF978C;
-            --danger-soft: #3A2E2B;
+            --bg: #0F1115;
+            --surface: #181B21;
+            --surface-2: #1F242C;
+            --text: #EDF0F4;
+            --muted: #8890A0;
+            --primary: #2FB98A;
+            --primary-soft: rgba(47, 185, 138, 0.14);
+            --btn-bg: #2FB98A;
+            --btn-bg-hover: #25A377;
+            --btn-fg: #06231A;
+            --border: #232830;
+            --danger: #E08B80;
+            --danger-soft: #33262A;
             --shadow: none;
-            --note-bg: #3A3630;
+            --radius: 20px;
+            --note-bg: #2A2622;
+            --hero: #1B2027;
+            --hero-text: #EDF0F4;
+            --hero-muted: #8890A0;
+            --hero-accent: #2FB98A;
+            --hero-line: rgba(255, 255, 255, 0.08);
+            --chip-bg: #181B21;
         }
 
         * { box-sizing: border-box; }
@@ -492,7 +505,99 @@
             .card { padding: 20px 16px; }
             .btn-action { padding: 10px 18px; font-size: 0.9rem; }
             .feedback-box { width: 280px; }
+            .sidebar { display: none; }
+            .toggle-sidebar-btn { display: none; }
+            .main-content { margin-left: 0; padding: 0 14px 104px; }
+            .app-header { padding: 20px 0 4px; }
+            .dock {
+                position: fixed; bottom: 14px; left: 14px; right: 14px; height: 64px;
+                background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+                display: flex; align-items: center; justify-content: space-around;
+                box-shadow: 0 8px 24px rgba(18, 20, 26, 0.10); z-index: 1200;
+            }
+            body.dark-mode .dock { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+            .feedback-widget { bottom: 90px; right: 16px; }
+            .feedback-trigger-btn { width: 46px; height: 46px; }
+            .ring, .ring-wrap { min-height: 196px; }
+            .ring { width: 196px; height: 196px; }
         }
+
+
+        /* ==================== الاتجاه B: دارك أول ==================== */
+        .card-hero {
+            background: var(--hero);
+            border-color: transparent;
+            color: var(--hero-text);
+            padding: 20px 18px 18px;
+            box-shadow: 0 12px 30px rgba(18, 20, 26, 0.16);
+        }
+        .card-hero h2 { color: var(--hero-muted); font-size: 0.95rem; font-weight: 500; margin-bottom: 14px; }
+        .card-hero .preset { border-color: var(--hero-line); color: var(--hero-muted); background: rgba(255, 255, 255, 0.03); }
+        .card-hero .preset.active { background: var(--hero-accent); border-color: var(--hero-accent); color: #04231A; font-weight: 700; }
+        .card-hero .btn-secondary { color: var(--hero-text); border-color: var(--hero-line); background: transparent; }
+        .card-hero .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+        .card-hero .muted-text, .card-hero label { color: var(--hero-muted); }
+        .card-hero .input-box { background: rgba(255, 255, 255, 0.06); border-color: var(--hero-line); color: var(--hero-text); }
+        .card-hero .input-box option { background: var(--surface); color: var(--text); }
+
+        .ring-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin: 6px auto 4px; min-height: 212px; }
+        .ring { position: absolute; top: 50%; left: 50%; width: 212px; height: 212px; transform: translate(-50%, -50%) rotate(-90deg); }
+        .ring circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+        .ring .ring-bg { stroke: rgba(255, 255, 255, 0.10); }
+        .ring .ring-fg { stroke: var(--hero-accent); stroke-dasharray: 553; stroke-dashoffset: 0; transition: stroke-dashoffset 0.4s linear; }
+        .card-hero .timer-display { background: transparent; border: 0; margin: 0; color: var(--hero-text); position: relative; z-index: 2; }
+        .ring-wrap.ring-off .ring { display: none; }
+        .ring-wrap.ring-off .timer-display { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--hero-line); }
+        .ring-task { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: var(--hero-muted); z-index: 2; }
+        .ring-wrap.ring-off .ring-task { position: static; margin-top: 8px; }
+
+        .stat { background: var(--chip-bg); border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .stat-value { color: var(--text); font-weight: 700; }
+        .goal-bar { background: var(--surface-2); border: 0; height: 8px; }
+        .btn-action { border-radius: 14px; }
+        .input-box, .preset, .todo-item, .tool-btn { border-radius: 14px; }
+
+        @media (min-width: 769px) { .dock { display: none; } }
+        .dock-btn {
+            background: transparent; border: 0; font-family: 'Tajawal', sans-serif;
+            color: var(--muted); font-size: 0.62rem; font-weight: 500;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            padding: 6px 10px; border-radius: 14px; cursor: pointer;
+        }
+        .dock-btn svg { width: 21px; height: 21px; }
+        .dock-btn.active { color: var(--primary); }
+
+        /* صفحة القرآن على الكارت الفحمي */
+        .card-hero .q-title { color: var(--hero-text); }
+        .card-hero .q-eyebrow, .card-hero .q-reciter, .card-hero .q-times, .card-hero .q-status { color: var(--hero-muted); }
+        .card-hero .q-badge { background: rgba(255, 255, 255, 0.08); color: var(--hero-accent); }
+        .card-hero .q-progress { background: rgba(255, 255, 255, 0.12); }
+        .card-hero .q-progress i { background: var(--hero-accent); }
+        .card-hero .q-btn { background: rgba(255, 255, 255, 0.06); border-color: var(--hero-line); color: var(--hero-text); }
+        .card-hero .q-play { background: var(--hero-accent); border-color: var(--hero-accent); color: #04231A; }
+
+        /* ==================== مكتبة القرآن ==================== */
+        .q-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .q-eyebrow { font-size: .78rem; color: var(--muted); letter-spacing: .4px; }
+        .q-title { font-size: 1.45rem; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+        .q-reciter { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+        .q-badge { direction: ltr; font-size: .72rem; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+        .q-progress { height: 4px; background: var(--border); border-radius: 999px; margin: 16px 0 6px; overflow: hidden; }
+        .q-progress i { display: block; height: 100%; width: 0%; background: var(--primary); border-radius: 999px; }
+        .q-times { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .q-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+        .q-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+        .q-btn svg { width: 20px; height: 20px; }
+        .q-play { width: 64px; height: 64px; background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+        .q-play svg { width: 26px; height: 26px; }
+        .q-label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: 6px; }
+        .q-row + .q-row { margin-top: 14px; }
+        .q-status { margin-top: 10px; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+        .q-status.err { color: var(--danger); background: var(--danger-soft); padding: 10px 12px; border-radius: 10px; }
+        .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 10px; max-height: 300px; overflow-y: auto; }
+        .q-chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 9px 6px; font-size: .82rem; text-align: center; font-family: inherit; cursor: pointer; }
+        .q-chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+        .q-chip:disabled { opacity: .45; cursor: default; }
     </style>
 </head>
 <body>
@@ -548,7 +653,8 @@
     <button class="nav-btn active" onclick="showPage('timerPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>الرئيسية</span></button>
     <button class="nav-btn" onclick="showPage('drawPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/><path d="M13.5 7.5 16.5 10.5"/></svg><span>الكراسة</span></button>
     <button class="nav-btn" onclick="showPage('notesPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 18l1.5 1.5L8 17"/></svg><span>المهام</span></button>
-    <button class="nav-btn" onclick="openSettings()" style="margin-top:auto;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="9" cy="7" r="2.1" fill="var(--surface)"/><circle cx="15" cy="12" r="2.1" fill="var(--surface)"/><circle cx="8" cy="17" r="2.1" fill="var(--surface)"/></svg><span>الإعدادات</span></button>
+        <button class="nav-btn" onclick="showPage('quranPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.2 4.5 4.2v14c3.5 0 6 .8 7.5 2.3"/><path d="M12 6.5C13.5 5 16 4.2 19.5 4.2v14c-3.5 0-6 .8-7.5 2.3"/><path d="M12 6.5v14"/></svg><span>القرآن</span></button>
+<button class="nav-btn" onclick="openSettings()" style="margin-top:auto;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="9" cy="7" r="2.1" fill="var(--surface)"/><circle cx="15" cy="12" r="2.1" fill="var(--surface)"/><circle cx="8" cy="17" r="2.1" fill="var(--surface)"/></svg><span>الإعدادات</span></button>
     <button class="nav-btn" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span>الوضع</span></button>
 </div>
 
@@ -568,7 +674,7 @@
     </header>
 
     <div id="timerPage" class="page active">
-        <div class="card">
+        <div class="card card-hero">
             <h2 id="timerStatus">مؤقت المذاكرة</h2>
 
             <div class="presets">
@@ -577,7 +683,11 @@
                 <button class="preset" data-mins="0" onclick="setPreset(0, this)">مخصص</button>
             </div>
 
-            <div class="timer-display" id="timer">25:00</div>
+            <div class="ring-wrap" id="ringWrap">
+                <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-bg" cx="100" cy="100" r="88"/><circle class="ring-fg" id="ringFg" cx="100" cy="100" r="88"/></svg>
+                <div class="timer-display" id="timer">25:00</div>
+                <div class="ring-task" id="ringTask">جاهز تبدأ</div>
+            </div>
 
             <div class="minutes-row" id="minutesRow" style="display:none;">
                 <input type="number" id="minutesInput" value="25" min="1" max="180" class="input-box" style="width: 96px; text-align: center;" onchange="resetTimer()">
@@ -693,7 +803,48 @@
             <div id="notesContainer"></div>
         </div>
     </div>
+    <div id="quranPage" class="page">
+        <div class="card card-hero">
+            <div class="q-top">
+                <div>
+                    <div class="q-eyebrow">مكتبة القرآن</div>
+                    <div class="q-title" id="qTitle">الفاتحة</div>
+                    <div class="q-reciter" id="qReciterLabel">إسلام صبحي</div>
+                </div>
+                <div class="q-badge" id="qBadge">1 / 114</div>
+            </div>
+            <div class="q-progress"><i id="qBar"></i></div>
+            <div class="q-times"><span id="qCur">0:00</span><span id="qDur">--:--</span></div>
+            <div class="q-controls">
+                <button class="q-btn" onclick="qNext(-1)" aria-label="السورة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
+                <button class="q-btn q-play" id="qPlayBtn" onclick="qToggle()" aria-label="تشغيل"><svg id="qPlayIcon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5Z"/></svg></button>
+                <button class="q-btn" onclick="qNext(1)" aria-label="السورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+            </div>
+            <audio id="qAudio" preload="metadata"></audio>
+            <div class="q-status" id="qStatus">اختار القارئ والسورة وابدأ.</div>
+        </div>
+
+        <div class="card">
+            <div class="q-row">
+                <label class="q-label" for="qReciterSelect">القارئ</label>
+                <select id="qReciterSelect" class="input-box" onchange="qSetReciter(this.value)"></select>
+            </div>
+            <div class="q-row">
+                <div class="q-label">السورة</div>
+                <div class="q-grid" id="qSurahGrid"></div>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+<nav class="dock" aria-label="التنقل">
+    <button class="dock-btn active" data-page="timerPage" onclick="showPage('timerPage', null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>الرئيسية</button>
+    <button class="dock-btn" data-page="drawPage" onclick="showPage('drawPage', null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>الكراسة</button>
+    <button class="dock-btn" data-page="notesPage" onclick="showPage('notesPage', null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.5 1.5L8 5"/></svg>المهام</button>
+    <button class="dock-btn" data-page="quranPage" onclick="showPage('quranPage', null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.2 4.5 4.2v14c3.5 0 6 .8 7.5 2.3"/><path d="M12 6.5C13.5 5 16 4.2 19.5 4.2v14c-3.5 0-6 .8-7.5 2.3"/><path d="M12 6.5v14"/></svg>القرآن</button>
+    <button class="dock-btn" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4 7h16M4 17h16"/></svg>الإعدادات</button>
+</nav>
 
 <div class="feedback-widget">
     <div class="feedback-box" id="feedbackBox">
@@ -910,7 +1061,7 @@
                 : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>';
         }
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#23262B' : '#2F5D46');
+        if (meta) meta.setAttribute('content', dark ? '#0F1115' : '#12876A');
     }
 
     function toggleTheme() {
@@ -973,6 +1124,8 @@
         else if (userPrefs.shape === 'rectangle') { timerDiv.style.width = '300px'; timerDiv.style.height = '146px'; timerDiv.style.borderRadius = '22px'; }
         if (userPrefs.format === 'full_format') { timerDiv.style.fontSize = userPrefs.shape === 'rectangle' ? '2.1rem' : '1.6rem'; }
         else { timerDiv.style.fontSize = userPrefs.shape === 'rectangle' ? '3.6rem' : '3.2rem'; }
+        const wrap = document.getElementById('ringWrap');
+        if (wrap) wrap.classList.toggle('ring-off', userPrefs.shape !== 'circle');
         resetTimer(); 
     }
 
@@ -992,7 +1145,23 @@
         }
     });
 
+    function updateRing(diff) {
+        const ring = document.getElementById('ringFg');
+        if (ring) {
+            const totalMs = (isBreak ? breakMins : originalStudyMins) * 60000;
+            const frac = totalMs > 0 ? Math.max(0, Math.min(1, diff / totalMs)) : 0;
+            ring.style.strokeDashoffset = String(553 * (1 - frac));
+        }
+        const rt = document.getElementById('ringTask');
+        if (rt) {
+            const sel = document.getElementById('taskSelect');
+            const chosen = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '';
+            rt.textContent = isBreak ? 'وقت بريك' : (chosen || 'جاهز تبدأ');
+        }
+    }
+
     function updateTimerDisplay(diff) {
+        updateRing(diff);
         if (!userPrefs) userPrefs = { format: 'mm_ss' };
         if (userPrefs.format === 'full_format') {
             let h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000), ms = Math.floor((diff % 1000) / 10);
@@ -1101,8 +1270,10 @@
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(pageId).classList.add('active');
         if(btnElement) btnElement.classList.add('active');
+        document.querySelectorAll('.dock-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-page') === pageId); });
         if (pageId === 'drawPage') requestAnimationFrame(initCanvas);
         if (pageId === 'notesPage') { populateTaskSelect(); renderStats(); }
+        if (pageId === 'quranPage') initQuran();
         if(window.innerWidth <= 768) toggleSidebar();
     }
 
@@ -1455,7 +1626,7 @@
     }
 
     /* ==================== النسخة الاحتياطية ==================== */
-    const BACKUP_KEYS = ['t_daily', 't_todos', 't_completed_todos', 't_notes', 't_sessions', 't_goal', 't_current_task', 'timery_prefs', 'timery_theme'];
+    const BACKUP_KEYS = ['t_quran', 't_daily', 't_todos', 't_completed_todos', 't_notes', 't_sessions', 't_goal', 't_current_task', 'timery_prefs', 'timery_theme'];
     function exportData() {
         const payload = { app: 'timery', version: 1, exported_at: new Date().toISOString(), data: {} };
         BACKUP_KEYS.forEach(function(k) { const v = localStorage.getItem(k); if (v !== null) payload.data[k] = v; });
@@ -1484,6 +1655,229 @@
         };
         reader.readAsText(file);
         input.value = '';
+    }
+
+
+    /* ==================== مكتبة القرآن ==================== */
+    const QURAN_API = 'https://api.mp3quran.net/v4';
+    const QURAN_RECITERS = [{c:"islam-sobhi",n:"إسلام صبحي"},{c:"yasser-dosari",n:"ياسر الدوسري"},{c:"maher-muaiqly",n:"ماهر المعيقلي"},{c:"mishary-alafasy",n:"مشاري العفاسي"},{c:"abdulrahman-sudais",n:"عبدالرحمن السديس"},{c:"saud-shuraim",n:"سعود الشريم"},{c:"saad-ghamdi",n:"سعد الغامدي"},{c:"ahmad-ajmi",n:"أحمد العجمي"},{c:"mahmoud-husary",n:"محمود خليل الحصري"},{c:"muhammad-minshawi",n:"محمد صديق المنشاوي"},{c:"abdullah-basfar",n:"عبدالله بصفر"},{c:"muhammad-tablawi",n:"محمد الطبلاوي"},{c:"abdullah-juhani",n:"عبدالله العواد الجهني"},{c:"abdulmohsen-qasim",n:"عبدالمحسن القاسم"},{c:"ali-souissi",n:"علي حجاج السويسي"},{c:"fares-abbad",n:"فارس عباد"}];
+    const SURAH_NAMES = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+
+    let qInited = false, qReciterData = null, qPendingSeek = 0, qSaveAt = 0;
+    const qCache = {};
+    const qState = { reciter: 'islam-sobhi', surah: 1, pos: 0 };
+
+    function qEl(id) { return document.getElementById(id); }
+    function qReciterName() {
+        const r = QURAN_RECITERS.filter(function(x) { return x.c === qState.reciter; })[0];
+        return r ? r.n : '';
+    }
+    function qLoadPrefs() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('t_quran') || '{}');
+            if (saved && saved.reciter) qState.reciter = saved.reciter;
+            if (saved && saved.surah) qState.surah = parseInt(saved.surah, 10) || 1;
+            if (saved && saved.pos) qState.pos = parseFloat(saved.pos) || 0;
+        } catch (e) {}
+    }
+    function qSave() {
+        try { localStorage.setItem('t_quran', JSON.stringify({ reciter: qState.reciter, surah: qState.surah, pos: qState.pos || 0 })); } catch (e) {}
+    }
+    function qFmt(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' + s : s);
+    }
+    function qStatus(msg, isErr, retry) {
+        const el = qEl('qStatus');
+        if (!el) return;
+        el.className = 'q-status' + (isErr ? ' err' : '');
+        el.textContent = msg;
+        if (retry) {
+            const b = document.createElement('button');
+            b.className = 'btn-action';
+            b.style.marginTop = '8px';
+            b.textContent = 'جرب تاني';
+            b.onclick = retry;
+            el.appendChild(document.createElement('br'));
+            el.appendChild(b);
+        }
+    }
+    function qIcon(playing) {
+        const icon = qEl('qPlayIcon');
+        if (!icon) return;
+        icon.innerHTML = playing
+            ? '<path d="M8 5.5h3.2v13H8zM12.8 5.5H16v13h-3.2z"/>'
+            : '<path d="M8 5.5v13l11-6.5Z"/>';
+        const btn = qEl('qPlayBtn');
+        if (btn) btn.setAttribute('aria-label', playing ? 'إيقاف' : 'تشغيل');
+    }
+    function qSurahUrl(n) {
+        const pat = (qReciterData && qReciterData.pattern) || '{surah:03d}.mp3';
+        const padded = ('00' + n).slice(-3);
+        const file = pat.indexOf('{surah:03d}') > -1 ? pat.replace('{surah:03d}', padded) : pat.replace('{surah}', n);
+        return qReciterData.base + file;
+    }
+    function qUpdateMeta() {
+        const name = SURAH_NAMES[qState.surah - 1] || '';
+        qEl('qTitle').textContent = 'سورة ' + name;
+        qEl('qReciterLabel').textContent = qReciterName();
+        const total = (qReciterData && qReciterData.surahs.length) ? qReciterData.surahs.length : 114;
+        qEl('qBadge').textContent = qState.surah + ' / ' + total;
+        if ('mediaSession' in navigator) {
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: 'سورة ' + name,
+                    artist: qReciterName(),
+                    album: 'تايمري'
+                });
+            } catch (e) {}
+        }
+    }
+    function initQuran() {
+        const audio = qEl('qAudio');
+        if (!qInited) {
+            qInited = true;
+            qLoadPrefs();
+            qPendingSeek = qState.pos || 0;
+            const sel = qEl('qReciterSelect');
+            sel.innerHTML = QURAN_RECITERS.map(function(r) {
+                return '<option value="' + r.c + '">' + r.n + '</option>';
+            }).join('');
+            sel.value = qState.reciter;
+            audio.addEventListener('timeupdate', function() {
+                const d = audio.duration || 0;
+                if (d > 0) {
+                    qEl('qBar').style.width = Math.min(100, (audio.currentTime / d) * 100) + '%';
+                    qEl('qCur').textContent = qFmt(audio.currentTime);
+                }
+                const now = Date.now();
+                if (now - qSaveAt > 4000) { qSaveAt = now; qState.pos = audio.currentTime; qSave(); }
+            });
+            audio.addEventListener('loadedmetadata', function() {
+                qEl('qDur').textContent = qFmt(audio.duration);
+                if (qPendingSeek > 2 && qPendingSeek < (audio.duration - 5)) {
+                    try { audio.currentTime = qPendingSeek; } catch (e) {}
+                }
+                qPendingSeek = 0;
+            });
+            audio.addEventListener('ended', function() { qNext(1); });
+            audio.addEventListener('playing', function() { qIcon(true); });
+            audio.addEventListener('pause', function() { qIcon(false); });
+            audio.addEventListener('error', function() {
+                qIcon(false);
+                qStatus('مش قادر أشغّل السورة دي. اتأكد من النت أو جرب سورة تانية.', true, function() {
+                    qStatus('بحاول تاني...');
+                    audio.load();
+                    qPlay();
+                });
+            });
+            if ('mediaSession' in navigator) {
+                try {
+                    navigator.mediaSession.setActionHandler('play', qPlay);
+                    navigator.mediaSession.setActionHandler('pause', function() { audio.pause(); });
+                    navigator.mediaSession.setActionHandler('nexttrack', function() { qNext(1); });
+                    navigator.mediaSession.setActionHandler('previoustrack', function() { qNext(-1); });
+                } catch (e) {}
+            }
+        }
+        if (!qReciterData) qSetReciter(qState.reciter, false);
+        else qUpdateMeta();
+    }
+    function qSetReciter(code, autoplay) {
+        qState.reciter = code;
+        qState.pos = 0;
+        qPendingSeek = 0;
+        qSave();
+        qEl('qReciterSelect').value = code;
+        qEl('qReciterLabel').textContent = qReciterName();
+        const audio = qEl('qAudio');
+        audio.pause();
+        audio.removeAttribute('src');
+        qIcon(false);
+        qEl('qBar').style.width = '0%';
+        qEl('qCur').textContent = '0:00';
+        qEl('qDur').textContent = '--:--';
+        if (qCache[code]) { qReciterData = qCache[code]; qRenderSurahs(); qStatus('جاهز · ' + qReciterData.surahs.length + ' سورة متاحة.'); return; }
+        qReciterData = null;
+        qEl('qSurahGrid').innerHTML = '';
+        qStatus('بجيب سور القارئ...');
+        fetch(QURAN_API + '/recitations?reciter=' + encodeURIComponent(code))
+            .then(function(res) {
+                if (!res.ok) throw new Error('http ' + res.status);
+                return res.json();
+            })
+            .then(function(json) {
+                const arr = (json && json.data) || [];
+                if (!arr.length) throw new Error('empty');
+                let rec = arr.filter(function(r) { return r.style === 'murattal'; })[0] || arr[0];
+                const files = (rec.audio && rec.audio.files) || {};
+                const pat = files.original || files[Object.keys(files)[0]] || '{surah:03d}.mp3';
+                const surahs = (rec.coverage && rec.coverage.surahs) || [];
+                qReciterData = { base: rec.audio.base, pattern: pat, surahs: surahs.slice().sort(function(a, b) { return a - b; }) };
+                qCache[code] = qReciterData;
+                qRenderSurahs();
+                qStatus('جاهز · ' + qReciterData.surahs.length + ' سورة متاحة.');
+                if (autoplay) qPlay();
+            })
+            .catch(function() {
+                qStatus('مش قادر أوصل لسيرفر القرآن. اتأكد من النت وجرب تاني.', true, function() { qSetReciter(code, false); });
+            });
+    }
+    function qRenderSurahs() {
+        const grid = qEl('qSurahGrid');
+        if (!qReciterData) { grid.innerHTML = ''; return; }
+        const list = qReciterData.surahs;
+        if (list.indexOf(qState.surah) === -1) qState.surah = list[0] || 1;
+        grid.innerHTML = list.map(function(n) {
+            return '<button class="q-chip' + (n === qState.surah ? ' on' : '') + '" data-s="' + n + '" onclick="qSetSurah(' + n + ', true)">' + (SURAH_NAMES[n - 1] || n) + '</button>';
+        }).join('');
+        qUpdateMeta();
+        const audio = qEl('qAudio');
+        audio.src = qSurahUrl(qState.surah);
+        audio.load();
+    }
+    function qSetSurah(n, play) {
+        qState.surah = n;
+        qState.pos = 0;
+        qPendingSeek = 0;
+        qSave();
+        document.querySelectorAll('#qSurahGrid .q-chip').forEach(function(b) {
+            b.classList.toggle('on', parseInt(b.getAttribute('data-s'), 10) === n);
+        });
+        qUpdateMeta();
+        const audio = qEl('qAudio');
+        audio.src = qSurahUrl(n);
+        audio.load();
+        qEl('qBar').style.width = '0%';
+        qEl('qCur').textContent = '0:00';
+        qEl('qDur').textContent = '--:--';
+        qStatus('شغال: سورة ' + (SURAH_NAMES[n - 1] || '') + ' — ' + qReciterName());
+        if (play) qPlay();
+    }
+    function qPlay() {
+        const audio = qEl('qAudio');
+        if (!qReciterData) { qStatus('استنى لحد ما القايمة تحمّل، أو دوس جرب تاني.', true); return; }
+        if (!audio.getAttribute('src')) audio.src = qSurahUrl(qState.surah);
+        const p = audio.play();
+        if (p && p.catch) p.catch(function() {
+            qIcon(false);
+            qStatus('المتصفح منع التشغيل. دوس على الزرار تاني.', true, qPlay);
+        });
+    }
+    function qToggle() {
+        const audio = qEl('qAudio');
+        if (audio.paused) qPlay(); else audio.pause();
+    }
+    function qNext(dir) {
+        if (!qReciterData) return;
+        const list = qReciterData.surahs;
+        let i = list.indexOf(qState.surah);
+        if (i === -1) i = 0;
+        let j = i + dir;
+        if (j < 0) j = list.length - 1;
+        if (j >= list.length) j = 0;
+        qSetSurah(list[j], true);
     }
 
     /* ==================== تشغيل الـ Service Worker لعمل التطبيق أوفلاين ==================== */
