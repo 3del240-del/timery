@@ -1,5 +1,5 @@
 /* Timery service worker - offline shell */
-const CACHE_NAME = 'timery-cache-v4';
+const CACHE_NAME = 'timery-cache-v5';
 const ASSETS = [
     './',
     './index.html',

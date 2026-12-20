@@ -585,7 +585,7 @@
         .q-progress { height: 4px; background: var(--border); border-radius: 999px; margin: 16px 0 6px; overflow: hidden; }
         .q-progress i { display: block; height: 100%; width: 0%; background: var(--primary); border-radius: 999px; }
         .q-times { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-        .q-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+        .q-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
         .q-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
         .q-btn svg { width: 20px; height: 20px; }
         .q-play { width: 64px; height: 64px; background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
@@ -598,6 +598,17 @@
         .q-chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 9px 6px; font-size: .82rem; text-align: center; font-family: inherit; cursor: pointer; }
         .q-chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 700; }
         .q-chip:disabled { opacity: .45; cursor: default; }
+        .q-seek { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; margin: 12px 0 0; padding: 0; direction: ltr; cursor: pointer; display: block; }
+        .q-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--hero-accent) 0%, var(--hero-accent) var(--p, 0%), rgba(255,255,255,.16) var(--p, 0%), rgba(255,255,255,.16) 100%); }
+        .q-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; margin-top: -4.5px; border-radius: 50%; background: var(--hero-accent); border: 2px solid var(--hero); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+        .q-seek::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.16); }
+        .q-seek::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--hero-accent); }
+        .q-seek::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: var(--hero-accent); border: 2px solid var(--hero); }
+        .q-skip-num { direction: ltr; display: inline-block; font-variant-numeric: tabular-nums; }
+        .q-file-btn { width: 100%; margin-top: 4px; }
+        .q-local-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .q-local-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .q-empty { font-size: .78rem; color: var(--muted); }
     </style>
 </head>
 <body>
@@ -739,17 +750,6 @@
             <div class="week-chart" id="weekChart"></div>
         </div>
         
-        <div class="card">
-            <h2>مكتبة القرآن الكريم</h2>
-            <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 12px;">
-                <input type="file" id="fileInput" accept="audio/*" style="display:none">
-                <button class="btn-action" style="margin: 0;" onclick="document.getElementById('fileInput').click()">إضافة صوت جديد</button>
-            </div>
-            <select id="quranPlaylist" class="input-box" onchange="loadSelectedAudio()">
-                <option value="">-- اختر القارئ لتشغيل التلاوة --</option>
-            </select>
-            <audio id="player" controls style="width: 100%; margin-top: 10px;"></audio>
-        </div>
     </div>
 
     <div id="drawPage" class="page">
@@ -813,18 +813,26 @@
                 </div>
                 <div class="q-badge" id="qBadge">1 / 114</div>
             </div>
-            <div class="q-progress"><i id="qBar"></i></div>
+            <input type="range" id="qSeek" class="q-seek" min="0" max="1000" value="0" step="1" aria-label="موضع التلاوة" style="--p:0%">
             <div class="q-times"><span id="qCur">0:00</span><span id="qDur">--:--</span></div>
             <div class="q-controls">
+                <button class="q-btn q-skip" onclick="qSkip(-10)" aria-label="تأخير ١٠ ثواني"><span class="q-skip-num">−١٠</span></button>
                 <button class="q-btn" onclick="qNext(-1)" aria-label="السورة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
                 <button class="q-btn q-play" id="qPlayBtn" onclick="qToggle()" aria-label="تشغيل"><svg id="qPlayIcon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5Z"/></svg></button>
                 <button class="q-btn" onclick="qNext(1)" aria-label="السورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+                <button class="q-btn q-skip" onclick="qSkip(10)" aria-label="تقديم ١٠ ثواني"><span class="q-skip-num">+١٠</span></button>
             </div>
             <audio id="qAudio" preload="metadata"></audio>
             <div class="q-status" id="qStatus">اختار القارئ والسورة وابدأ.</div>
         </div>
 
         <div class="card">
+            <div class="q-row">
+                <div class="q-label">تلاوة من جهازك</div>
+                <input type="file" id="qFileInput" accept="audio/*" style="display:none">
+                <button class="btn-action q-file-btn" onclick="document.getElementById('qFileInput').click()">اختار من الهاتف</button>
+                <div class="q-local-list" id="qLocalList"></div>
+            </div>
             <div class="q-row">
                 <label class="q-label" for="qReciterSelect">القارئ</label>
                 <select id="qReciterSelect" class="input-box" onchange="qSetReciter(this.value)"></select>
@@ -973,81 +981,6 @@
         .finally(() => { submitBtn.disabled = false; submitBtn.textContent = "إرسال"; });
     }
 
-    /* ==================== مكتبة القرآن المدمجة ==================== */
-    const builtInSurahs = [
-        { name: "الشيخ محمود جمال 🎙️", path: "audio/mahmoud.mp3" },
-        { name: "الشيخ عثمان الحداد 🎙️", path: "audio/osman.m4a" },
-        { name: "الشيخ عبد الرحمن مسعد 🎙️", path: "audio/abdulrahman.m4a" },
-        { name: "الشيخ إسلام صبحي 🎙️", path: "audio/islam.m4a" }
-    ];
-
-    let db;
-    function initDB() {
-        const req = indexedDB.open("TimeryDB", 1);
-        req.onupgradeneeded = (e) => e.target.result.createObjectStore("quran", {keyPath:"name"});
-        req.onsuccess = (e) => { db = e.target.result; updateList(); };
-    }
-
-    document.getElementById('fileInput').onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            db.transaction("quran", "readwrite").objectStore("quran").put({name: file.name, data: ev.target.result});
-            updateList();
-        };
-        reader.readAsArrayBuffer(file);
-    };
-
-    function updateList() {
-        const playlistSelect = document.getElementById('quranPlaylist');
-        playlistSelect.innerHTML = '<option value="">-- اختر القارئ لتشغيل التلاوة --</option>';
-        const builtInGroup = document.createElement('optgroup');
-        builtInGroup.label = "🕋 تلاوات مدمجة بالتطبيق";
-        builtInSurahs.forEach(surah => {
-            const opt = document.createElement('option');
-            opt.value = surah.path; opt.text = surah.name; opt.dataset.source = "local";
-            builtInGroup.appendChild(opt);
-        });
-        playlistSelect.appendChild(builtInGroup);
-
-        if(db) {
-            db.transaction("quran").objectStore("quran").getAll().onsuccess = (e) => {
-                const userFiles = e.target.result;
-                if(userFiles.length > 0) {
-                    const userGroup = document.createElement('optgroup');
-                    userGroup.label = "📁 تلاوات أضفتها من جهازك";
-                    userFiles.forEach(f => {
-                        const opt = document.createElement('option');
-                        opt.value = f.name; opt.text = f.name; opt.dataset.source = "db";
-                        userGroup.appendChild(opt);
-                    });
-                    playlistSelect.appendChild(userGroup);
-                }
-            };
-        }
-    }
-
-    function loadSelectedAudio() {
-        const select = document.getElementById('quranPlaylist');
-        const selectedOption = select.options[select.selectedIndex];
-        const player = document.getElementById('player');
-        if (!selectedOption || !select.value) return;
-        const source = selectedOption.dataset.source;
-
-        player.onerror = () => showToast("⚠️ الملف الصوتي ده مش موجود في التطبيق", "error");
-
-        if (source === "local") {
-            player.src = select.value; player.play();
-        } else if (source === "db") {
-            db.transaction("quran").objectStore("quran").get(select.value).onsuccess = (e) => {
-                if(e.target.result) {
-                    player.src = URL.createObjectURL(new Blob([e.target.result.data])); player.play();
-                }
-            };
-        }
-    }
-
     /* ==================== تهيئة التطبيق الأساسية ==================== */
     /* ==================== الوضع الليلي (محفوظ) ==================== */
     if (localStorage.getItem('timery_theme') === 'dark') document.body.classList.add('dark-mode');
@@ -1091,7 +1024,6 @@
             if (ib) ib.style.display = 'none';
         }
         initCanvas();
-        initDB();
     };
 
     /* ==================== إعدادات التايمر ==================== */
@@ -1664,6 +1596,7 @@
     const SURAH_NAMES = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 
     let qInited = false, qReciterData = null, qPendingSeek = 0, qSaveAt = 0;
+    let qSeeking = false, qLocalMode = false, qLocalName = '', qLocalUrl = null;
     const qCache = {};
     const qState = { reciter: 'islam-sobhi', surah: 1, pos: 0 };
 
@@ -1719,6 +1652,18 @@
         return qReciterData.base + file;
     }
     function qUpdateMeta() {
+        if (qLocalMode) {
+            const label = String(qLocalName).replace(/\.[^.]+$/, '');
+            qEl('qTitle').textContent = label;
+            qEl('qReciterLabel').textContent = 'تلاوة من جهازك';
+            qEl('qBadge').textContent = 'من الهاتف';
+            if ('mediaSession' in navigator) {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({ title: label, artist: 'من الهاتف', album: 'تايمري' });
+                } catch (e) {}
+            }
+            return;
+        }
         const name = SURAH_NAMES[qState.surah - 1] || '';
         qEl('qTitle').textContent = 'سورة ' + name;
         qEl('qReciterLabel').textContent = qReciterName();
@@ -1748,12 +1693,47 @@
             audio.addEventListener('timeupdate', function() {
                 const d = audio.duration || 0;
                 if (d > 0) {
-                    qEl('qBar').style.width = Math.min(100, (audio.currentTime / d) * 100) + '%';
-                    qEl('qCur').textContent = qFmt(audio.currentTime);
+                    const pct = Math.min(100, (audio.currentTime / d) * 100);
+                    if (!qSeeking) {
+                        qSeekSet(pct);
+                        qEl('qCur').textContent = qFmt(audio.currentTime);
+                    }
                 }
                 const now = Date.now();
-                if (now - qSaveAt > 4000) { qSaveAt = now; qState.pos = audio.currentTime; qSave(); }
+                if (now - qSaveAt > 4000 && !qSeeking) {
+                    qSaveAt = now;
+                    if (!qLocalMode) { qState.pos = audio.currentTime; qSave(); }
+                }
             });
+            const seek = qEl('qSeek');
+            if (seek) {
+                seek.addEventListener('input', function() {
+                    qSeeking = true;
+                    const d = audio.duration || 0;
+                    const pct = parseFloat(seek.value) / 10;
+                    qSeekPaint(pct);
+                    if (d > 0) qEl('qCur').textContent = qFmt(d * pct / 100);
+                });
+                seek.addEventListener('change', function() {
+                    const d = audio.duration || 0;
+                    if (d > 0) {
+                        const t = Math.min(d - 0.1, d * (parseFloat(seek.value) / 1000));
+                        try { audio.currentTime = Math.max(0, t); } catch (e) {}
+                        qEl('qCur').textContent = qFmt(audio.currentTime);
+                        qSeekSet(Math.min(100, (audio.currentTime / d) * 100));
+                    }
+                    qSeeking = false;
+                    if (!qLocalMode) { qState.pos = audio.currentTime; qSave(); }
+                });
+            }
+            const fileInput = qEl('qFileInput');
+            if (fileInput) {
+                fileInput.addEventListener('change', function(e) {
+                    const f = e.target.files && e.target.files[0];
+                    if (f) qPickFile(f);
+                    e.target.value = '';
+                });
+            }
             audio.addEventListener('loadedmetadata', function() {
                 qEl('qDur').textContent = qFmt(audio.duration);
                 if (qPendingSeek > 2 && qPendingSeek < (audio.duration - 5)) {
@@ -1761,11 +1741,18 @@
                 }
                 qPendingSeek = 0;
             });
-            audio.addEventListener('ended', function() { qNext(1); });
+            audio.addEventListener('ended', function() {
+                if (qLocalMode) { qIcon(false); qStatus('خلصت التلاوة اللي من جهازك.'); qRenderLocalList(); return; }
+                qNext(1);
+            });
             audio.addEventListener('playing', function() { qIcon(true); });
             audio.addEventListener('pause', function() { qIcon(false); });
             audio.addEventListener('error', function() {
                 qIcon(false);
+                if (qLocalMode) {
+                    qStatus('الملف الصوتي ده مش قادر أشغّله. جرب ملف MP3 تاني من الهاتف.', true);
+                    return;
+                }
                 qStatus('مش قادر أشغّل السورة دي. اتأكد من النت أو جرب سورة تانية.', true, function() {
                     qStatus('بحاول تاني...');
                     audio.load();
@@ -1781,6 +1768,7 @@
                 } catch (e) {}
             }
         }
+        qRenderLocalList();
         if (!qReciterData) qSetReciter(qState.reciter, false);
         else qUpdateMeta();
     }
@@ -1788,6 +1776,9 @@
         qState.reciter = code;
         qState.pos = 0;
         qPendingSeek = 0;
+        qLocalMode = false;
+        qLocalName = '';
+        qRenderLocalList();
         qSave();
         qEl('qReciterSelect').value = code;
         qEl('qReciterLabel').textContent = qReciterName();
@@ -1795,7 +1786,7 @@
         audio.pause();
         audio.removeAttribute('src');
         qIcon(false);
-        qEl('qBar').style.width = '0%';
+        qSeekSet(0);
         qEl('qCur').textContent = '0:00';
         qEl('qDur').textContent = '--:--';
         if (qCache[code]) { qReciterData = qCache[code]; qRenderSurahs(); qStatus('جاهز · ' + qReciterData.surahs.length + ' سورة متاحة.'); return; }
@@ -1841,6 +1832,9 @@
         qState.surah = n;
         qState.pos = 0;
         qPendingSeek = 0;
+        qLocalMode = false;
+        qLocalName = '';
+        qRenderLocalList();
         qSave();
         document.querySelectorAll('#qSurahGrid .q-chip').forEach(function(b) {
             b.classList.toggle('on', parseInt(b.getAttribute('data-s'), 10) === n);
@@ -1849,7 +1843,7 @@
         const audio = qEl('qAudio');
         audio.src = qSurahUrl(n);
         audio.load();
-        qEl('qBar').style.width = '0%';
+        qSeekSet(0);
         qEl('qCur').textContent = '0:00';
         qEl('qDur').textContent = '--:--';
         qStatus('شغال: سورة ' + (SURAH_NAMES[n - 1] || '') + ' — ' + qReciterName());
@@ -1857,8 +1851,11 @@
     }
     function qPlay() {
         const audio = qEl('qAudio');
-        if (!qReciterData) { qStatus('استنى لحد ما القايمة تحمّل، أو دوس جرب تاني.', true); return; }
-        if (!audio.getAttribute('src')) audio.src = qSurahUrl(qState.surah);
+        if (!qLocalMode && !qReciterData) { qStatus('استنى لحد ما القايمة تحمّل، أو دوس جرب تاني.', true); return; }
+        if (!audio.getAttribute('src')) {
+            if (qLocalMode) return;
+            audio.src = qSurahUrl(qState.surah);
+        }
         const p = audio.play();
         if (p && p.catch) p.catch(function() {
             qIcon(false);
@@ -1878,6 +1875,117 @@
         if (j < 0) j = list.length - 1;
         if (j >= list.length) j = 0;
         qSetSurah(list[j], true);
+    }
+
+    /* ==================== تحكم الوقت (سحب + ١٠ ثواني) ==================== */
+    function qSeekPaint(pct) {
+        const s = qEl('qSeek');
+        if (!s) return;
+        pct = Math.max(0, Math.min(100, pct));
+        s.style.setProperty('--p', pct.toFixed(2) + '%');
+    }
+    function qSeekSet(pct) {
+        const s = qEl('qSeek');
+        if (!s) return;
+        s.value = Math.round(Math.max(0, Math.min(100, pct)) * 10);
+        qSeekPaint(pct);
+    }
+    function qSkip(sec) {
+        const audio = qEl('qAudio');
+        const d = audio.duration || 0;
+        if (!d) { qStatus('استنى لحد ما التلاوة تحمّل الأول.', true); return; }
+        const t = Math.max(0, Math.min(d - 0.2, (audio.currentTime || 0) + sec));
+        try { audio.currentTime = t; } catch (e) {}
+        qSeekSet((t / d) * 100);
+        qEl('qCur').textContent = qFmt(t);
+        if (!qLocalMode) { qState.pos = t; qSave(); }
+    }
+
+    /* ==================== تلاوات من الهاتف ==================== */
+    function qDB(cb) {
+        try {
+            const req = indexedDB.open('TimeryDB', 1);
+            req.onupgradeneeded = function(e) { e.target.result.createObjectStore('quran', { keyPath: 'name' }); };
+            req.onsuccess = function(e) { cb(e.target.result); };
+            req.onerror = function() { cb(null); };
+        } catch (e) { cb(null); }
+    }
+    function qRenderLocalList() {
+        const box = qEl('qLocalList');
+        if (!box) return;
+        box.innerHTML = '';
+        qDB(function(db) {
+            if (!db) { box.innerHTML = '<div class="q-empty">المتصفح مش سامح بتخزين الملفات هنا.</div>'; return; }
+            let rq;
+            try { rq = db.transaction('quran').objectStore('quran').getAll(); } catch (e) { return; }
+            rq.onsuccess = function(e) {
+                const files = (e.target.result || []).slice().reverse();
+                if (!files.length) {
+                    box.innerHTML = '<div class="q-empty">لسه مفيش تلاوة من جهازك — دوس «اختار من الهاتف».</div>';
+                    return;
+                }
+                files.forEach(function(f) {
+                    const b = document.createElement('button');
+                    b.className = 'q-chip q-local-chip' + (qLocalMode && qLocalName === f.name ? ' on' : '');
+                    b.textContent = String(f.name).replace(/\.[^.]+$/, '');
+                    b.onclick = function() { qPlayLocalName(f.name); };
+                    box.appendChild(b);
+                });
+            };
+        });
+    }
+    function qPlayLocalName(name) {
+        qDB(function(db) {
+            if (!db) { qStatus('مش قادر أفتح الملفات المحفوظة.', true); return; }
+            const rq = db.transaction('quran').objectStore('quran').get(name);
+            rq.onsuccess = function(e) {
+                const rec = e.target.result;
+                if (!rec || !rec.data) { qStatus('الملف ده مش موجود — اختاره من الهاتف تاني.', true); return; }
+                qPlayLocalBuffer(name, rec.data);
+            };
+        });
+    }
+    function qPlayLocalBuffer(name, data) {
+        const audio = qEl('qAudio');
+        audio.pause();
+        qLocalMode = true;
+        qLocalName = name;
+        qState.pos = 0;
+        qPendingSeek = 0;
+        if (qLocalUrl) { try { URL.revokeObjectURL(qLocalUrl); } catch (e) {} }
+        qLocalUrl = URL.createObjectURL(new Blob([data], { type: 'audio/mpeg' }));
+        audio.src = qLocalUrl;
+        audio.load();
+        qSeekSet(0);
+        qEl('qCur').textContent = '0:00';
+        qEl('qDur').textContent = '--:--';
+        document.querySelectorAll('#qSurahGrid .q-chip').forEach(function(b) { b.classList.remove('on'); });
+        qUpdateMeta();
+        qRenderLocalList();
+        qStatus('شغال من الهاتف: ' + String(name).replace(/\.[^.]+$/, ''));
+        qPlay();
+    }
+    function qPickFile(file) {
+        if (!file) return;
+        if (!/^audio\//.test(file.type || '') && !/\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(file.name || '')) {
+            qStatus('الملف ده مش صوت. اختار ملف MP3 أو M4A من الهاتف.', true);
+            return;
+        }
+        qStatus('بقرا الملف من الهاتف...');
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const data = ev.target.result;
+            qDB(function(db) {
+                if (!db) { qPlayLocalBuffer(file.name, data); return; }
+                let tx;
+                try { tx = db.transaction('quran', 'readwrite'); } catch (e) { qPlayLocalBuffer(file.name, data); return; }
+                tx.objectStore('quran').put({ name: file.name, data: data });
+                tx.oncomplete = function() { qPlayLocalBuffer(file.name, data); };
+                tx.onerror = function() { qPlayLocalBuffer(file.name, data); };
+            });
+        };
+        reader.onerror = function() { qStatus('مش قادر أقرا الملف ده. جرب ملف تاني.', true); };
+        reader.readAsArrayBuffer(file);
     }
 
     /* ==================== تشغيل الـ Service Worker لعمل التطبيق أوفلاين ==================== */
