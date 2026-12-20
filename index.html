@@ -10,91 +10,111 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#764ba2">
+    <meta name="theme-color" content="#2F5D46">
     
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     
     <style>
+        /* ==================== الهوية ==================== */
         :root {
-            --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --text-color: #333;
-            --sidebar-bg: rgba(255, 255, 255, 0.9);
-            --timer-border: #764ba2;
-            --primary-btn: #764ba2;
-            --sticky-color: #fff9c4;
-            --feedback-btn: #f1c40f;
+            --bg: #F7F3EA;
+            --surface: #FFFFFF;
+            --surface-2: #FBF8F0;
+            --text: #2B2B28;
+            --muted: #6E6A61;
+            --primary: #2F5D46;
+            --primary-soft: #E6EEE7;
+            --btn-bg: #2F5D46;
+            --btn-bg-hover: #264D3A;
+            --btn-fg: #FFFFFF;
+            --border: #E7E1D5;
+            --danger: #A6493A;
+            --danger-soft: #F7E9E5;
+            --shadow: 0 1px 2px rgba(43, 43, 40, 0.06);
+            --radius: 16px;
+            --note-bg: #FBF0D6;
         }
 
         body.dark-mode {
-            --bg-gradient: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
-            --card-bg: rgba(40, 40, 40, 0.95);
-            --text-color: #f0f0f0;
-            --sidebar-bg: rgba(30, 30, 30, 0.9);
-            --timer-border: #764ba2;
-            --sticky-color: #444;
+            --bg: #23262B;
+            --surface: #2B2F35;
+            --surface-2: #32373E;
+            --text: #ECEAE3;
+            --muted: #A8A69E;
+            --primary: #86C4A1;
+            --primary-soft: #303A34;
+            --btn-bg: #3E7A5C;
+            --btn-bg-hover: #478A68;
+            --btn-fg: #F3F8F4;
+            --border: #3A3F46;
+            --danger: #DF978C;
+            --danger-soft: #3A2E2B;
+            --shadow: none;
+            --note-bg: #3A3630;
         }
+
+        * { box-sizing: border-box; }
 
         body {
-            font-family: 'Tajawal', sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text-color);
-            margin: 0; padding: 0; 
+            font-family: 'Tajawal', -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0; padding: 0;
             height: 100vh;
             overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            color-scheme: light;
         }
 
+        body.dark-mode { color-scheme: dark; }
+
         /* ==================== القائمة الجانبية ==================== */
-        .sidebar { 
+        .sidebar {
             position: fixed;
             top: 0;
-            left: 0; 
+            left: 0;
             width: 100px;
             height: 100vh;
-            background: var(--sidebar-bg); 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            padding: 20px 0; 
-            gap: 20px; 
-            box-shadow: 2px 0 15px rgba(0,0,0,0.1); 
-            z-index: 1000; 
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 8px;
+            z-index: 1000;
             transition: transform 0.3s ease;
             box-sizing: border-box;
         }
 
-        body.sidebar-hidden .sidebar {
-            transform: translateX(-100px);
-        }
+        body.sidebar-hidden .sidebar { transform: translateX(-100%); }
 
         .toggle-sidebar-btn {
             position: fixed;
-            top: 20px;
-            left: 30px;
+            top: 14px;
+            left: 14px;
             z-index: 1001;
             background: transparent;
-            color: var(--text-color);
+            color: var(--muted);
             border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: background 0.2s, color 0.2s;
-            opacity: 0.8;
         }
-        .toggle-sidebar-btn:hover { background: rgba(0, 0, 0, 0.08); opacity: 1; }
-        body.dark-mode .toggle-sidebar-btn:hover { background: rgba(255, 255, 255, 0.1); }
+        .toggle-sidebar-btn:hover { background: var(--surface-2); color: var(--text); }
 
-        .main-content { 
-            margin-left: 100px; 
-            padding: 0 20px 20px 20px; 
-            overflow-y: auto; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
+        .main-content {
+            margin-left: 100px;
+            padding: 0 20px 40px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             height: 100vh;
             box-sizing: border-box;
             transition: margin-left 0.3s ease;
@@ -102,41 +122,206 @@
 
         body.sidebar-hidden .main-content { margin-left: 0; }
 
-        .app-header { width: 100%; text-align: center; padding: 15px 0; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(5px); margin-bottom: 10px; }
-        .app-header h1 { margin: 0; font-size: 2.2rem; font-weight: 700; color: var(--primary-btn); text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
-        body.dark-mode .app-header h1 { color: #8ec5fc; }
+        .app-header {
+            width: 100%;
+            text-align: center;
+            padding: 26px 0 10px;
+            margin-bottom: 6px;
+        }
+        .app-header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 0.2px;
+        }
+        .app-header p {
+            margin: 6px 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
 
-        .nav-btn { background: transparent; border: none; font-size: 1.8rem; cursor: pointer; padding: 10px; border-radius: 15px; color: var(--text-color); text-align: center; width: 80%; transition: 0.2s; }
-        .nav-btn:hover { background: rgba(0,0,0,0.05); }
-        body.dark-mode .nav-btn:hover { background: rgba(255,255,255,0.05); }
-        .nav-btn.active { background: #8ec5fc; color: #333; }
-        .nav-btn span { display: block; font-size: 0.7rem; margin-top: 5px; font-weight: bold; }
+        /* ==================== أزرار التنقل ==================== */
+        .nav-btn {
+            background: transparent;
+            border: none;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 10px 6px;
+            border-radius: 14px;
+            color: var(--muted);
+            text-align: center;
+            width: 76px;
+            transition: background 0.2s, color 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+        .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+        .nav-btn svg { width: 22px; height: 22px; }
+        .nav-btn span { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1px; }
 
-        .page { display: none; width: 100%; max-width: 800px; }
-        .page.active { display: block; animation: fadeIn 0.4s; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* ==================== الصفحات والكروت ==================== */
+        .page { display: none; width: 100%; max-width: 780px; }
+        .page.active { display: block; animation: fadeIn 0.35s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        .card { background: var(--card-bg); border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 20px; text-align: center; position: relative; }
-        .timer-display { font-weight: bold; color: #4a90e2; border: 6px solid var(--timer-border); display: flex; align-items: center; justify-content: center; margin: 15px auto; transition: 0.3s ease; }
-        .btn-action { padding: 10px 20px; border-radius: 50px; border: none; cursor: pointer; font-family: 'Tajawal'; font-weight: bold; background: var(--primary-btn); color: white; margin: 5px; transition: 0.2s; }
-        .input-box { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-family: 'Tajawal'; font-size: 1.1rem; box-sizing: border-box; background: rgba(255,255,255,0.9); color: #333; }
-        
-        #sketchpad { background: white; border: 2px solid var(--timer-border); border-radius: 15px; width: 100%; height: 350px; touch-action: none; cursor: crosshair; }
-        #notesContainer { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; margin-top: 20px; }
-        .sticky-note { background: var(--sticky-color); padding: 15px; border-radius: 10px; box-shadow: 5px 5px 10px rgba(0,0,0,0.1); position: relative; color: #333; text-align: right; border-right: 5px solid #f1c40f; }
-        
-        .todo-item { display: flex; align-items: center; background: rgba(255,255,255,0.5); margin: 5px 0; padding: 10px; border-radius: 8px; gap: 10px; transition: 0.3s; }
-        .todo-item.done-item { background: rgba(46, 204, 113, 0.15); border-right: 4px solid #2ecc71; }
-        .todo-item span.done { text-decoration: line-through; opacity: 0.6; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+            text-align: center;
+            position: relative;
+        }
 
-        #settingsModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .modal-content { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; color: var(--text-color); box-shadow: 0 15px 40px rgba(0,0,0,0.3); position: relative; }
-        
-        /* ==================== زر الدعم الفني العائم ==================== */
+        .card h2 {
+            margin: 0 0 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .timer-display {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            color: var(--text);
+            background: var(--surface-2);
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 18px auto;
+            transition: 0.3s ease;
+        }
+
+        /* ==================== أزرار ==================== */
+        .btn-action {
+            padding: 11px 22px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            background: var(--btn-bg);
+            color: var(--btn-fg);
+            margin: 5px;
+            transition: background 0.2s, opacity 0.2s;
+        }
+        .btn-action:hover { background: var(--btn-bg-hover); }
+        .btn-action:disabled { opacity: 0.6; cursor: default; }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: var(--surface-2); }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--border);
+        }
+        .btn-danger:hover { background: var(--danger-soft); }
+
+        .input-box {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background: var(--surface);
+            color: var(--text);
+        }
+        .input-box:focus { outline: none; border-color: var(--primary); }
+
+        /* ==================== الكراسة ==================== */
+        input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+        input[type="checkbox"] { width: 18px; height: 18px; }
+
+        #sketchpad {
+            background: #FCFCF8;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 100%;
+            height: 350px;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* ==================== الملاحظات والمهام ==================== */
+        #notesContainer { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 18px; }
+        .sticky-note {
+            background: var(--note-bg);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-right: 4px solid var(--primary);
+            position: relative;
+            color: var(--text);
+            text-align: right;
+            font-size: 0.95rem;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            margin: 6px 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        .todo-item.done-item { background: var(--primary-soft); border-right: 4px solid var(--primary); }
+        .todo-item span.done { text-decoration: line-through; opacity: 0.65; }
+
+        .section-divider { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 18px; }
+        .section-title { margin: 0; font-size: 0.95rem; font-weight: 500; color: var(--primary); }
+
+        /* ==================== المودال ==================== */
+        #settingsModal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(28, 28, 25, 0.45);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+        }
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 18px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            color: var(--text);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+        .modal-content h2 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 500; }
+
+        /* ==================== زر الدعم الفني ==================== */
         .feedback-widget {
             position: fixed;
-            bottom: 25px;
-            right: 25px; 
+            bottom: 22px;
+            right: 22px;
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -144,84 +329,93 @@
         }
 
         .feedback-trigger-btn {
-            background: var(--feedback-btn);
-            color: #333;
+            background: var(--btn-bg);
+            color: var(--btn-fg);
             border: none;
-            width: 55px;
-            height: 55px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 10px rgba(43, 43, 40, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s;
+            transition: background 0.2s;
         }
-        .feedback-trigger-btn:hover { transform: scale(1.05); }
+        .feedback-trigger-btn:hover { background: var(--btn-bg-hover); }
 
         .feedback-box {
             position: absolute;
-            bottom: 65px;
+            bottom: 64px;
             right: 0;
             width: 300px;
-            background: var(--card-bg);
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
-            padding: 15px;
-            display: none; 
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            padding: 16px;
+            display: none;
             flex-direction: column;
             gap: 10px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-            animation: slideUp 0.3s ease;
+            animation: slideUp 0.25s ease;
         }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .feedback-box h3 { margin: 0; font-size: 1.1rem; color: var(--primary-btn); text-align: right; }
-        body.dark-mode .feedback-box h3 { color: #8ec5fc; }
+        .feedback-box h3 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--text); text-align: right; }
 
-        .feedback-type-container { display: flex; gap: 8px; margin-bottom: 5px; }
+        .feedback-type-container { display: flex; gap: 8px; margin-bottom: 4px; }
         .type-option {
-            flex: 1; padding: 8px; border-radius: 8px; border: 2px solid #ddd;
-            background: transparent; color: var(--text-color); cursor: pointer;
-            font-family: 'Tajawal'; font-size: 0.9rem; font-weight: bold; transition: 0.2s;
+            flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+            background: transparent; color: var(--muted); cursor: pointer;
+            font-family: 'Tajawal', sans-serif; font-size: 0.85rem; font-weight: 500; transition: 0.2s;
         }
-        .type-option.selected { border-color: var(--primary-btn); background: rgba(118, 75, 162, 0.1); color: var(--primary-btn); }
-        body.dark-mode .type-option.selected { border-color: #8ec5fc; color: #8ec5fc; }
+        .type-option.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
         .feedback-textarea {
-            width: 100%; height: 90px; padding: 10px; border-radius: 8px; border: 1px solid #ddd;
-            font-family: 'Tajawal'; font-size: 0.9rem; resize: none; box-sizing: border-box; background: rgba(255, 255, 255, 0.9); color:#333;
+            width: 100%; height: 92px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+            font-family: 'Tajawal', sans-serif; font-size: 0.9rem; resize: none; box-sizing: border-box;
+            background: var(--surface); color: var(--text);
         }
+        .feedback-textarea:focus { outline: none; border-color: var(--primary); }
 
-        .file-upload-label { font-size: 0.85rem; color: var(--text-color); cursor: pointer; }
-        .file-upload-label:hover { color: var(--primary-btn); }
+        .file-upload-label { font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+        .file-upload-label:hover { color: var(--primary); }
 
-        select optgroup { font-weight: bold; color: var(--primary-btn); background: #f5f5f5; }
-        body.dark-mode select optgroup { background: #333; color: #8ec5fc; }
+        select optgroup { font-weight: 500; color: var(--muted); background: var(--surface-2); }
 
-        /* ==================== الإشعار المنبثق الجديد (Toast) ==================== */
+        /* ==================== الإشعار ==================== */
         #toastNotification {
             position: fixed;
-            bottom: -100px; 
+            bottom: -100px;
             left: 50%;
             transform: translateX(-50%);
-            background: #2ecc71;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 30px;
+            background: var(--btn-bg);
+            color: var(--btn-fg);
+            padding: 12px 24px;
+            border-radius: 12px;
             font-family: 'Tajawal', sans-serif;
-            font-weight: bold;
-            font-size: 1rem;
-            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4);
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 24px rgba(43, 43, 40, 0.18);
             z-index: 10000;
-            transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+            transition: bottom 0.4s ease;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        #toastNotification.show {
-            bottom: 40px; 
+        #toastNotification.show { bottom: 28px; }
+
+        /* ==================== موبايل ==================== */
+        @media (max-width: 768px) {
+            .sidebar { width: 82px; padding: 16px 0; }
+            .nav-btn { width: 62px; font-size: 1.1rem; padding: 8px 4px; }
+            .nav-btn span { font-size: 0.68rem; }
+            .main-content { margin-left: 82px; padding: 0 14px 100px; }
+            .app-header { padding: 18px 0 6px; }
+            .app-header h1 { font-size: 1.2rem; }
+            .card { padding: 20px 16px; }
+            .btn-action { padding: 10px 18px; font-size: 0.9rem; }
+            .feedback-box { width: 280px; }
         }
     </style>
 </head>
@@ -239,7 +433,7 @@
 <div id="settingsModal">
     <div class="modal-content">
         <button id="closeModalBtn" onclick="closeSettings()" style="position: absolute; top: 15px; left: 15px; background: none; border: none; font-size: 1.2rem; cursor: pointer; display: none;">❌</button>
-        <h2 id="modalTitle">إعدادات التايمر ⚙️</h2>
+        <h2 id="modalTitle">إعدادات التايمر</h2>
         <div class="modal-section" style="text-align: right; margin-top:20px;">
             <label style="font-weight: bold;">1. شكل التايمر:</label>
             <select id="shapeSelect" class="input-box">
@@ -261,11 +455,11 @@
 
 <div class="sidebar">
     <div style="height: 50px;"></div> 
-    <button class="nav-btn active" onclick="showPage('timerPage', this)">🏠<span>الرئيسية</span></button>
-    <button class="nav-btn" onclick="showPage('drawPage', this)">🎨<span>الكراسة</span></button>
-    <button class="nav-btn" onclick="showPage('notesPage', this)">📝<span>المهام</span></button>
-    <button class="nav-btn" onclick="openSettings()" style="margin-top:auto;">⚙️<span>الإعدادات</span></button>
-    <button class="nav-btn" onclick="document.body.classList.toggle('dark-mode')">🌓<span>الوضع</span></button>
+    <button class="nav-btn active" onclick="showPage('timerPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>الرئيسية</span></button>
+    <button class="nav-btn" onclick="showPage('drawPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/><path d="M13.5 7.5 16.5 10.5"/></svg><span>الكراسة</span></button>
+    <button class="nav-btn" onclick="showPage('notesPage', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 18l1.5 1.5L8 17"/></svg><span>المهام</span></button>
+    <button class="nav-btn" onclick="openSettings()" style="margin-top:auto;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="9" cy="7" r="2.1" fill="var(--surface)"/><circle cx="15" cy="12" r="2.1" fill="var(--surface)"/><circle cx="8" cy="17" r="2.1" fill="var(--surface)"/></svg><span>الإعدادات</span></button>
+    <button class="nav-btn" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span>الوضع</span></button>
 </div>
 
 <div class="main-content">
@@ -275,26 +469,26 @@
 
     <div id="timerPage" class="page active">
         <div class="card">
-            <h2 id="timerStatus">⏱️ مؤقت المذاكرة</h2>
+            <h2 id="timerStatus">مؤقت المذاكرة</h2>
             <div style="margin-bottom: 10px;">
                 <input type="number" id="minutesInput" value="25" min="1" max="180" class="input-box" style="width: 80px; text-align: center;" onchange="resetTimer()"> دقيقة
             </div>
             <div class="timer-display" id="timer">25:00</div>
             <button class="btn-action" id="startBtn">بدء</button>
-            <button class="btn-action" style="background:#888;" onclick="resetTimer()">إعادة ضبط</button>
+            <button class="btn-action btn-secondary" onclick="resetTimer()">إعادة ضبط</button>
             
             <div style="margin-top: 15px; display: flex; flex-direction: column; align-items: center; gap: 5px;">
-                <label for="customAlarmInput" class="btn-action" style="background: #9b59b6; display: inline-block; font-size: 0.9rem;">🎵 تغيير المنبه</label>
+                <label for="customAlarmInput" class="btn-action btn-secondary" style="display: inline-block; font-size: 0.9rem;">تغيير المنبه</label>
                 <input type="file" id="customAlarmInput" accept="audio/*" style="display:none">
                 <div id="alarmNameDisplay" style="font-size: 0.8rem; color: var(--text-color); opacity: 0.8; display: none;"></div>
             </div>
         </div>
         
         <div class="card">
-            <h2>📖 مكتبة القرآن الكريم</h2>
+            <h2>مكتبة القرآن الكريم</h2>
             <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 12px;">
                 <input type="file" id="fileInput" accept="audio/*" style="display:none">
-                <button class="btn-action" style="background:#27ae60; margin: 0;" onclick="document.getElementById('fileInput').click()">➕ إضافة صوت جديد</button>
+                <button class="btn-action" style="margin: 0;" onclick="document.getElementById('fileInput').click()">إضافة صوت جديد</button>
             </div>
             <select id="quranPlaylist" class="input-box" onchange="loadSelectedAudio()">
                 <option value="">-- اختر القارئ لتشغيل التلاوة --</option>
@@ -305,13 +499,13 @@
 
     <div id="drawPage" class="page">
         <div class="card">
-            <h2>🎨 كراسة الشرح</h2>
+            <h2>كراسة الشرح</h2>
             <div style="margin-bottom:15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
-                <input type="color" id="colorPicker" value="#764ba2">
+                <input type="color" id="colorPicker" value="#2F5D46">
                 <input type="range" id="penSize" min="1" max="20" value="3">
-                <button class="btn-action" onclick="setMode('pen')">✏️ قلم</button>
-                <button class="btn-action" style="background:#555;" onclick="setMode('eraser')">🧽 ممحاة</button>
-                <button class="btn-action" style="background:#e74c3c;" onclick="clearCanvas()">🗑️ مسح الكل</button>
+                <button class="btn-action btn-secondary" onclick="setMode('pen')">قلم</button>
+                <button class="btn-action btn-secondary" onclick="setMode('eraser')">ممحاة</button>
+                <button class="btn-action btn-danger" onclick="clearCanvas()">مسح الكل</button>
             </div>
             <canvas id="sketchpad"></canvas>
         </div>
@@ -319,26 +513,26 @@
 
     <div id="notesPage" class="page">
         <div class="card">
-            <h2>📝 مهام اليوم</h2>
+            <h2>مهام اليوم</h2>
             <div style="display: flex; gap: 5px;">
                 <input type="text" id="todoInput" class="input-box" placeholder="ماذا ستنجز اليوم؟">
                 <button class="btn-action" onclick="addTodo()">إضافة</button>
             </div>
             <div id="todoList" style="text-align: right;"></div>
             
-            <div style="margin-top: 25px; border-top: 2px dashed #ddd; padding-top: 15px;">
+            <div class="section-divider">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <h3 style="margin: 0; color: #2ecc71;">🎉 مهام تم إنجازها</h3>
-                    <button class="btn-action" style="background: #e74c3c; padding: 5px 12px; font-size: 0.8rem; border-radius: 10px;" onclick="clearCompletedTodos()">مسح الأرشيف</button>
+                    <h3 class="section-title">مهام تم إنجازها</h3>
+                    <button class="btn-action btn-danger" style="padding: 6px 12px; font-size: 0.8rem;" onclick="clearCompletedTodos()">مسح الأرشيف</button>
                 </div>
                 <div id="completedTodoList" style="text-align: right;"></div>
             </div>
         </div>
         
         <div class="card">
-            <h2>📌 ملاحظات سريعة</h2>
+            <h2>ملاحظات سريعة</h2>
             <textarea id="noteInput" class="input-box" placeholder="اكتب معلومة مهمة لحفظها..." rows="3"></textarea>
-            <button class="btn-action" style="background: #f39c12;" onclick="addNote()">حفظ كاستيك نوت</button>
+            <button class="btn-action" onclick="addNote()">حفظ الملاحظة</button>
             <div id="notesContainer"></div>
         </div>
     </div>
@@ -346,20 +540,20 @@
 
 <div class="feedback-widget">
     <div class="feedback-box" id="feedbackBox">
-        <h3>إرسال ملحوظة 💬</h3>
+        <h3>إرسال ملحوظة</h3>
         <div class="feedback-type-container">
-            <button class="type-option selected" id="typeSuggest" onclick="setFeedbackType('suggest')">💡 مقترح للتطبيق</button>
-            <button class="type-option" id="typeBug" onclick="setFeedbackType('bug')">🛠️ مشكلة فنية</button>
+            <button class="type-option selected" id="typeSuggest" onclick="setFeedbackType('suggest')">مقترح للتطبيق</button>
+            <button class="type-option" id="typeBug" onclick="setFeedbackType('bug')">مشكلة فنية</button>
         </div>
         <textarea id="feedbackText" class="feedback-textarea" placeholder="ما هو مقترحك لتطوير التطبيق؟..."></textarea>
         <label for="feedbackScreenshot" class="file-upload-label">
-            📁 <span>إرفاق صورة (اختياري)</span>
+            <span>إرفاق صورة (اختياري)</span>
             <input type="file" id="feedbackScreenshot" accept="image/*" style="display:none" onchange="handleFeedbackImage(this)">
         </label>
         <div id="feedbackImageName" style="font-size:0.75rem; color:green; text-align:right; display:none;"></div>
         <div style="display:flex; gap:5px; margin-top:5px;">
             <button class="btn-action" id="submitFeedbackBtn" style="margin:0; flex:1; padding:8px;" onclick="sendFeedback()">إرسال</button>
-            <button class="btn-action" style="margin:0; background:#888; padding:8px;" onclick="toggleFeedbackBox()">إلغاء</button>
+            <button class="btn-action btn-secondary" style="margin:0; padding:8px;" onclick="toggleFeedbackBox()">إلغاء</button>
         </div>
     </div>
 
@@ -388,11 +582,11 @@
         toast.innerHTML = `<span>${message}</span>`;
         
         if (type === 'error') {
-            toast.style.background = '#e74c3c';
-            toast.style.boxShadow = '0 10px 30px rgba(231, 76, 60, 0.4)';
+            toast.style.background = '#A6493A';
+            toast.style.boxShadow = '0 6px 24px rgba(166, 73, 58, 0.25)';
         } else {
-            toast.style.background = '#2ecc71';
-            toast.style.boxShadow = '0 10px 30px rgba(46, 204, 113, 0.4)';
+            toast.style.background = '#2F5D46';
+            toast.style.boxShadow = '0 6px 24px rgba(47, 93, 70, 0.25)';
         }
         
         toast.classList.add('show');
@@ -547,6 +741,13 @@
     }
 
     /* ==================== تهيئة التطبيق الأساسية ==================== */
+    /* ==================== الوضع الليلي (محفوظ) ==================== */
+    if (localStorage.getItem('timery_theme') === 'dark') document.body.classList.add('dark-mode');
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('timery_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
     let userPrefs = JSON.parse(localStorage.getItem('timery_prefs'));
 
     window.onload = () => {
@@ -583,10 +784,11 @@
     function applyUserPrefs() {
         const timerDiv = document.getElementById('timer');
         if (!userPrefs) return;
-        if (userPrefs.shape === 'circle') { timerDiv.style.width = '160px'; timerDiv.style.height = '160px'; timerDiv.style.borderRadius = '50%'; }
-        else if (userPrefs.shape === 'square') { timerDiv.style.width = '160px'; timerDiv.style.height = '160px'; timerDiv.style.borderRadius = '15px'; }
-        else if (userPrefs.shape === 'rectangle') { timerDiv.style.width = '240px'; timerDiv.style.height = '110px'; timerDiv.style.borderRadius = '15px'; }
-        timerDiv.style.fontSize = userPrefs.format === 'full_format' ? (userPrefs.shape === 'rectangle' ? '2.8rem' : '2rem') : '3.5rem';
+        if (userPrefs.shape === 'circle') { timerDiv.style.width = '212px'; timerDiv.style.height = '212px'; timerDiv.style.borderRadius = '50%'; }
+        else if (userPrefs.shape === 'square') { timerDiv.style.width = '212px'; timerDiv.style.height = '212px'; timerDiv.style.borderRadius = '22px'; }
+        else if (userPrefs.shape === 'rectangle') { timerDiv.style.width = '300px'; timerDiv.style.height = '146px'; timerDiv.style.borderRadius = '22px'; }
+        if (userPrefs.format === 'full_format') { timerDiv.style.fontSize = userPrefs.shape === 'rectangle' ? '2.1rem' : '1.6rem'; }
+        else { timerDiv.style.fontSize = userPrefs.shape === 'rectangle' ? '3.6rem' : '3.2rem'; }
         resetTimer(); 
     }
 
@@ -618,7 +820,7 @@
 
     function resetTimer() {
         clearInterval(timerId); timerId = null; remainingAtPause = null; isBreak = false;
-        document.getElementById('timerStatus').textContent = "⏱️ مؤقت المذاكرة";
+        document.getElementById('timerStatus').textContent = "مؤقت المذاكرة";
         document.getElementById('startBtn').textContent = "بدء";
         originalStudyMins = parseInt(document.getElementById('minutesInput').value) || 25;
         updateTimerDisplay(originalStudyMins * 60 * 1000); 
@@ -710,8 +912,8 @@
         const x = e.clientX - rect.left, y = e.clientY - rect.top;
         
         ctx.lineWidth = document.getElementById('penSize').value;
-        if (mode === 'eraser') { ctx.strokeStyle = '#ffffff'; ctx.lineWidth *= 2; } 
-        else { ctx.strokeStyle = document.getElementById('colorPicker').value; }
+        if (mode === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth *= 2; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = document.getElementById('colorPicker').value; }
         
         ctx.lineTo(x, y); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(x, y);
@@ -736,7 +938,7 @@
         div.innerHTML = `
             <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTodo(this, '${text}')">
             <span class="${isDone ? 'done' : ''}" style="flex:1;">${text}</span>
-            <button style="background:none; border:none; color:#e74c3c; cursor:pointer;" onclick="deleteTodo(this, '${text}')">❌</button>
+            <button style="background:none; border:none; color:var(--danger); cursor:pointer;" onclick="deleteTodo(this, '${text}')">❌</button>
         `;
         list.appendChild(div);
     }
